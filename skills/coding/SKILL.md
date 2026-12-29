@@ -58,6 +58,12 @@ that is easy to change, and that does no more than it needs to.
 - Update tests that match exact strings, and check the new expected strings against
   the real generated output.
 
+## Static analysis
+
+- Before calling work done, run the linter, type checker and static analyser the repo
+  already uses on the files you changed, and fix what your change introduced.
+- Don't add new tools; that is the repo owner's call.
+
 ## Review checklist
 
 1. Could this be done with fewer moving parts or special cases?

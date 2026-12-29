@@ -33,7 +33,7 @@ The commands below use `git` and the GitHub CLI `gh`; on another host, use its e
 
 ## 2. Read the PR and its history
 
-- `gh pr view N --json title,body,author,state,baseRefName,headRefName,headRefOid,files,commits,reviews,comments`.
+- `gh pr view N --json title,body,author,state,baseRefName,headRefName,headRefOid,files,commits,reviews,comments,statusCheckRollup`.
 - Read the existing reviews and bot comments, and the linked ticket (including any "open
   before merge" list on it). Don't repeat what is already resolved; do check whether open
   items are still open at the PR head.
@@ -106,6 +106,10 @@ Go through each one, and only report the ones with a real finding:
   Python/pytest examples: `getattr` for a two-way choice, a dict-or-`{}` return checked
   for truthiness as a boolean, keyword defaults on private one-caller functions, test
   cases generated in loops, mocking a call only to abort the flow.
+- **Static analysis:** check the PR's CI results first. Run the repo's own linter, type
+  checker or analyser yourself only for what CI doesn't cover, and report only problems
+  the PR introduces. Lint configs and plugins can be code, so on an untrusted PR rely on
+  CI instead of running them on your machine.
 - **Tests:** tests that recompute the implementation (pass even when wrong), missing
   route or end-to-end checks for the main risk, tests left in the wrong package.
 - **Deploy:** permissions, migration order, env vars the repo can't show.
