@@ -1,12 +1,23 @@
 ---
 name: coding
-description: A code style for writing, refactoring, simplifying or reviewing code in any repo. Simple means low complexity AND easy to read, not fewer lines. Use whenever asked to simplify, clean up, refactor, review or re-review a pull request, "make it KISS", "make it readable", "reduce comments", or when writing new code. Overrides any "shortest diff wins" or line-count-minimizing style.
+description: A code style for evidence-based writing, refactoring, simplifying or reviewing code in any repo. Simple means low complexity AND easy to read, not fewer lines. Use whenever asked to simplify, clean up, refactor, review or re-review a pull request, "make it KISS", "make it readable", "reduce comments", or when writing new code. Overrides any "shortest diff wins" or line-count-minimizing style.
 ---
 
 # Coding
 
-Goal: code a new teammate can read top to bottom and understand without comments,
-that is easy to change, and that does no more than it needs to.
+Goal: code that solves a real problem and is simple. Simple means less complex, readable
+by a human, modular and easy to extend. A new teammate can read it top to bottom without
+comments, and it does no more than it needs to. Leave no AI slop: filler comments,
+needless wrappers, speculative options or code nobody asked for.
+
+## Work from evidence
+
+Reading the code gives you a guess, not proof.
+
+- Before changing code, see the real behaviour: reproduce the bug, run the code, or check
+  logs, data and test output. Confirm the problem is real and where it happens.
+- After the change, run it again and show that the behaviour is what you intended.
+- If you can't get evidence, say what is assumed and not verified.
 
 ## Simple is not short
 
